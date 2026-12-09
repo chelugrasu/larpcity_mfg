@@ -1,0 +1,110 @@
+Larp frame generation pack
+MFG Unlocker 1.7.3 + OptiScaler 0.9.5 (XeFG)
+==============================================
+
+WHAT THIS DOES
+MFG Unlocker makes extra frames. OptiScaler takes the DLSS input from the game
+and turns the output into XeFG frames.
+Result: about 2x frames at once. You can set 3x, 4x or 5x.
+Only these mod files are in this zip. Your game, your launcher, your saves and
+your settings are not in it and are not changed.
+
+
+WHAT YOU NEED
+- Windows 11.
+- An NVIDIA RTX card and a recent NVIDIA driver.
+- Larp already installed and started one time.
+- DLSS in the game options.
+
+
+HOW TO INSTALL (about 2 minutes)
+1. Close the game and the Larp window.
+2. Open the zip. Inside there is one folder: bin.
+3. Open your Larp folder. That is the one with series-s.cmd and data\ in it.
+4. Drag the bin folder from the zip into the Larp folder.
+   Windows asks to merge the folders and to replace files. Say Yes to all.
+5. Start the game the way you always do.
+
+The zip only adds and replaces files inside Larp\bin. Nothing else changes.
+
+
+IN THE GAME
+1. Open the game options and set the upscaler to DLSS.
+2. Turn frame generation on.
+3. Load a save. Do not judge the mod on the main menu.
+   On the menu, on loading screens and in menus that have no game world, the
+   OptiScaler window is grey and says "select DLSS and load a save". Normal.
+4. In the game, the title of the OptiScaler window shows the FPS, for example
+   "D3D12 | 100.9 / 20.2 (XeFG 2x)".
+5. Press Insert to open the OptiScaler menu. The MFG Unlocker panel is in the
+   same window. Press Page Up or Page Down for the FPS counter.
+
+
+MORE FRAMES (OPTIONAL)
+While the game runs, open the menu and set the MFG multiplier to 3, 4 or 5.
+Or do this with the game closed:
+  Open Larp\bin\RTXMFG-Universal.json in Notepad.
+  Change "mode":"follow" to "mode":"fixed".
+  Change "multiplier":2 to "multiplier":5.
+  Save the file and start the game.
+Start with 2x. If the game gets slow or stutters, go back to 2x or 3x.
+
+
+WHAT IS IN THE ZIP (all inside the bin folder)
+  winmm.dll                        MFG Unlocker 1.7.3. This makes the frames.
+  dxgi.dll                         OptiScaler 0.9.5. Loads itself into the game.
+  OptiScaler.ini                   OptiScaler settings: DLSS in, XeFG out.
+  streamline\sl.common.dll         NVIDIA Streamline 2.14.16
+  streamline\sl.dlss_g.dll         NVIDIA Streamline frame generation part
+  streamline\sl.interposer.dll     NVIDIA Streamline loader
+  streamline\sl.pcl.dll            NVIDIA Streamline
+  streamline\sl.reflex.dll         NVIDIA Streamline Reflex
+  libxess_fg.dll, libxell.dll      Intel XeSS frame generation
+  libxess.dll, libxess_dx11.dll    Intel XeSS upscaler
+  nvngx_dlss.dll                   NVIDIA DLSS 310.9.16
+  fakenvapi.dll, fakenvapi.ini     Makes the card look new to the driver
+  dlssg_to_fsr3_amd_is_better.dll  AMD frame generation helper
+  amd_fidelityfx_*.dll (6 files)   AMD FidelityFX libraries
+  D3D12_Optiscaler\D3D12Core.dll   Older DirectX 12 core, for Windows 10
+  Licenses\                        Licences of the files above
+  RTXMFG-Universal.json            MFG settings: multiplier, mode
+  RTX40MFG-UI.ini                  MFG panel settings
+  RTX40MFG-UI-layout.ini           MFG panel size and place
+
+All these files are newer than or missing from the clean Larp install.
+Nothing else from the modded folder is in the zip.
+
+
+NOT IN THE ZIP
+  larp.exe, launch.ps1, configure.ps1, update-from-old-folder.ps1
+  Logs, the OptiScaler setup BAT/SH, RTXMFG-Universal.status.json
+  Saves, settings, shaders, your game files
+The setup scripts are only for a fresh OptiScaler install on a new folder.
+You do not need them.
+
+
+IF IT DOES NOT WORK
+- No OptiScaler window: you are on the menu or a loading screen. Load a save.
+- Window stays grey in the game: set the upscaler to DLSS first, then load
+  the save again.
+- The game does not start: your security software may block winmm.dll. The
+  file is a mod, so it has no signature. Allow it, or add the Larp folder to
+  the Windows Defender exclusions.
+- Fewer frames than before: set the multiplier back to 2.
+- The log is in Larp\bin, named RTXMFG-larp-*.log. It tells what failed.
+
+A 5x setting needs a strong card. On a slow card use 2x.
+
+
+HOW TO REMOVE IT
+Delete these files from Larp\bin:
+  winmm.dll  dxgi.dll  OptiScaler.ini  nvngx_dlss.dll
+  fakenvapi.dll  fakenvapi.ini  dlssg_to_fsr3_amd_is_better.dll
+  libxess.dll  libxess_dx11.dll  libxess_fg.dll  libxell.dll
+  amd_fidelityfx_dx12.dll  amd_fidelityfx_framegeneration_dx12.dll
+  amd_fidelityfx_framegeneration_vk.dll  amd_fidelityfx_upscaler_dx12.dll
+  amd_fidelityfx_upscaler_vk.dll  amd_fidelityfx_vk.dll
+  RTXMFG-Universal.json  RTX40MFG-UI.ini  RTX40MFG-UI-layout.ini
+Delete these folders from Larp\bin:
+  streamline\  D3D12_Optiscaler\  Licenses\
+The game then runs as it did before.
